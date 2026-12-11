@@ -32,17 +32,21 @@ Token `claude-cloudflare-full` (expires 2027-03-12), account-wide. Read tests pa
 | Zones / DNS | OK (1 zone, 6 DNS records) |
 | R2 | Not enabled on the account (Cloudflare error 10042) |
 
-- Permissions granted: Account Settings (read); Workers Scripts, Workers KV, Workers R2,
-  D1 and Pages (edit); Zone (read), DNS (edit), Workers Routes (edit).
-- Write operations have not been tested yet. Confirm with the user before the first one.
+- Permissions granted: Account Settings (read); Workers, Workers Scripts, Workers KV,
+  Workers R2, D1 and Pages (edit); Zone (read), DNS (edit), Workers Routes (edit).
+- Write operations verified 2026-12-11 on KV, D1, Workers and DNS (temporary resources created and
+  deleted). Pages is untested. Still tell the user before changing anything real.
 - To rotate the token: Cloudflare dashboard, My Profile, API Tokens, Roll. Then paste the new
   value into the "cloudflare" environment's `CLOUDFLARE_API_TOKEN` variable (not Network secrets).
 
 ## GitHub
 
-- Reachable repos: `konanholt/projects` and `konanholt/palmjam-party`.
-- Use `gh api` (REST) only. Creating repositories is blocked (403) until the Claude GitHub App
-  gets Administration permission, or the user creates the repo by hand.
+- Reachable repos: `konanholt/projects`, `konanholt/palmjam-party` and `konanholt/claude-work`
+  (private scratch repo for Claude notes).
+- Use `gh api` (REST) for reads, PRs and repo creation; use `git push` for file changes (the proxy
+  blocks file writes through the API).
+- Creating repositories works (`gh api user/repos -f name=NAME -F private=true -F auto_init=true`),
+  then attach with `add_repo` and clone. Verified 2026-12-11.
 
 ## Cloudflare D1
 
