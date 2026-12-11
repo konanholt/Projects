@@ -13,6 +13,16 @@ Notes for Claude sessions. Keep secrets out of this file.
 - Never print the token. Use it only in the Authorization header.
 - Reads are fine. Ask before any write, deploy, delete or DNS change.
 
+## Session memory (read at start, write at end)
+
+- Past sessions are logged in the private repo `konanholt/claude-work`, folder `sessions/`
+  (index: `sessions/INDEX.md`). Attach that repo at the start of a session and read the index and
+  the most recent entry before starting work.
+- At the end of a session (or after any big milestone), add a file `sessions/YYYY-MM-DD-topic.md`
+  and a row in `INDEX.md`, then push it on a branch and open a draft PR. Merge only when the user asks.
+- Each entry: goal, what was done, decisions and preferences, lessons (what went wrong),
+  open items. Keep it short. Never put tokens, passwords or personal details in it.
+
 ## How to reply
 
 - After a task, give 1-2 bullets on how it went. Tables and charts are welcome; keep text short.
