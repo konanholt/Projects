@@ -2,11 +2,44 @@
 
 Notes for Claude sessions. Keep secrets out of this file.
 
+## Start here (read first)
+
+- Sessions must run in the **"cloudflare"** environment, not Default or Auto. Only that
+  environment has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. If they are not set,
+  say the session is in the wrong environment; do not claim Cloudflare is unavailable.
+- When creating a session with `create_session`, pass `environment_id`
+  `env_011TiciZfUgC6SxisHorunf3` (the "cloudflare" environment).
+- Environment variable changes only apply to sessions started after the change.
+- Never print the token. Use it only in the Authorization header.
+- Reads are fine. Ask before any write, deploy, delete or DNS change.
+
+## Cloudflare access (verified 2026-12-11)
+
+Token `claude-cloudflare-full` (expires 2027-03-12), account-wide. Read tests passed:
+
+| Service | Status |
+|---|---|
+| D1 | OK (5 databases) |
+| Workers | OK (2 scripts) |
+| KV | OK (3 namespaces) |
+| Pages | OK (0 projects) |
+| Zones / DNS | OK (1 zone, 6 DNS records) |
+| R2 | Not enabled on the account (Cloudflare error 10042) |
+
+- Permissions granted: Account Settings (read); Workers Scripts, Workers KV, Workers R2,
+  D1 and Pages (edit); Zone (read), DNS (edit), Workers Routes (edit).
+- Write operations have not been tested yet. Confirm with the user before the first one.
+- To rotate the token: Cloudflare dashboard, My Profile, API Tokens, Roll. Then paste the new
+  value into the "cloudflare" environment's `CLOUDFLARE_API_TOKEN` variable (not Network secrets).
+
+## GitHub
+
+- Reachable repos: `konanholt/projects` and `konanholt/palmjam-party`.
+- Use `gh api` (REST) only. Creating repositories is blocked (403) until the Claude GitHub App
+  gets Administration permission, or the user creates the repo by hand.
+
 ## Cloudflare D1
 
-- Start sessions in the **"cloudflare"** environment (not Default or Auto). It has the
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` variables set.
-- Never print or log the token. Use it only in the Authorization header.
 - Default to read-only (SELECT). Ask before any write, migration or delete.
 - Region: Western North America. Jurisdiction: none.
 
