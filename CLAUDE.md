@@ -13,6 +13,12 @@ Notes for Claude sessions. Keep secrets out of this file.
 - Never print the token. Use it only in the Authorization header.
 - Reads are fine. Ask before any write, deploy, delete or DNS change.
 
+## How to reply
+
+- After a task, give 1-2 bullets on how it went. Tables and charts are welcome; keep text short.
+- Always end with the single next step you would take toward the user's goal.
+- The user's goal: Claude can reliably read, write and manage GitHub and Cloudflare (D1, KV, Workers, DNS, Pages) from any session without re-explaining the setup.
+
 ## Cloudflare access (verified 2026-12-11)
 
 Token `claude-cloudflare-full` (expires 2027-03-12), account-wide. Read tests passed:
