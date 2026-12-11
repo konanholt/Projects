@@ -30,11 +30,11 @@ Token `claude-cloudflare-full` (expires 2027-03-12), account-wide. Read tests pa
 | KV | OK (3 namespaces) |
 | Pages | OK (0 projects) |
 | Zones / DNS | OK (1 zone, 6 DNS records) |
-| R2 | Not enabled on the account (Cloudflare error 10042) |
+| R2 | Enabled 2026-12-11 (0 buckets). Bucket create/delete verified. Free tier: 10 GB, 1M Class A, 10M Class B ops/month |
 
 - Permissions granted: Account Settings (read); Workers, Workers Scripts, Workers KV,
   Workers R2, D1 and Pages (edit); Zone (read), DNS (edit), Workers Routes (edit).
-- Write operations verified 2026-12-11 on KV, D1, Workers and DNS (temporary resources created and
+- Write operations verified 2026-12-11 on KV, D1, Workers, DNS and R2 (temporary resources created and
   deleted). Pages is untested. Still tell the user before changing anything real.
 - To rotate the token: Cloudflare dashboard, My Profile, API Tokens, Roll. Then paste the new
   value into the "cloudflare" environment's `CLOUDFLARE_API_TOKEN` variable (not Network secrets).
