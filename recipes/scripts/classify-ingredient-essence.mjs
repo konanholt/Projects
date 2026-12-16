@@ -25,6 +25,14 @@ const RULES = [
       "hot dog", "jerky", "base", "roast", "deli",
     ],
   },
+  {
+    essence: "chicken breast",
+    include: (clause) => clause.includes("chicken") && clause.includes("breast"),
+    exclude: [
+      "broth", "stock", "bouillon", "soup", "deli", "canned", "breaded",
+      "ground", "nugget", "sandwich", "salad", "tender", "cream of",
+    ],
+  },
 ];
 
 function mainClause(name) {
