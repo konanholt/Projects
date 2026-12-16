@@ -33,6 +33,14 @@ const RULES = [
       "ground", "nugget", "sandwich", "salad", "tender", "cream of",
     ],
   },
+  {
+    essence: "eggs",
+    include: (clause) => /\begg(s)?\b/.test(clause),
+    exclude: [
+      "yolk", "white", "noodle", "roll", "plant", "nog", "substitute",
+      "beaters", "replacer", "candy", "chocolate", "m&m", "bread", "wrapper",
+    ],
+  },
 ];
 
 function mainClause(name) {
